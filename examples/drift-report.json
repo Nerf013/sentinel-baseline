@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "asset_id": "lab-win-01",
+  "platform": "windows",
+  "checks": [
+    {
+      "id": "NET-01",
+      "title": "Host firewall active",
+      "severity": "high",
+      "status": "fail",
+      "reason": "does not match policy",
+      "reference": "NIST CSF PR.PS",
+      "remediation": "Enable the host firewall through approved policy."
+    },
+    {
+      "id": "ID-01",
+      "title": "Password policy minimum length",
+      "severity": "medium",
+      "status": "pass",
+      "reason": "matches policy",
+      "reference": "NIST CSF PR.AA",
+      "remediation": null
+    },
+    {
+      "id": "ID-02",
+      "title": "Guest account disabled",
+      "severity": "high",
+      "status": "pass",
+      "reason": "matches policy",
+      "reference": "NIST CSF PR.AA",
+      "remediation": null
+    },
+    {
+      "id": "LOG-01",
+      "title": "Audit collection active",
+      "severity": "high",
+      "status": "pass",
+      "reason": "matches policy",
+      "reference": "NIST CSF DE.CM",
+      "remediation": null
+    },
+    {
+      "id": "LOG-02",
+      "title": "Minimum local retention days",
+      "severity": "medium",
+      "status": "fail",
+      "reason": "does not match policy",
+      "reference": "NIST CSF PR.PS",
+      "remediation": "Review retention based on risk and capacity."
+    },
+    {
+      "id": "DATA-01",
+      "title": "Disk encryption reported",
+      "severity": "high",
+      "status": "unknown",
+      "reason": "missing evidence",
+      "reference": "NIST CSF PR.DS",
+      "remediation": "Review approved encryption configuration."
+    },
+    {
+      "id": "PATCH-01",
+      "title": "Maximum patch age days",
+      "severity": "high",
+      "status": "pass",
+      "reason": "matches policy",
+      "reference": "NIST CSF PR.PS",
+      "remediation": null
+    },
+    {
+      "id": "REC-01",
+      "title": "Backup restore tested",
+      "severity": "medium",
+      "status": "pass",
+      "reason": "matches policy",
+      "reference": "NIST CSF RC.RP",
+      "remediation": null
+    },
+    {
+      "id": "LOG-03",
+      "title": "Authentication event category recorded",
+      "severity": "medium",
+      "status": "pass",
+      "reason": "matches policy",
+      "reference": "NIST CSF DE.CM",
+      "remediation": null
+    }
+  ],
+  "counts": {
+    "pass": 6,
+    "fail": 2,
+    "unknown": 1
+  },
+  "risk_bounds_pct": [
+    21.62,
+    35.14
+  ],
+  "evidence_coverage_pct": 88.89,
+  "input_integrity": {
+    "policy_sha256": "bfab399d56f26b639fd8ca5fa19541a90b035d8ac657e846126676ef79c8c6c3",
+    "evidence_sha256": "84b1250d3f83f4d48a25021087a69a6c9141145f75e0f30686d0d0b1e4516e06",
+    "previous_sha256": "2c4d697e0a5deac98cb101507e01eef89fd788790347603ad799366bad786ea1"
+  },
+  "drift": [
+    {
+      "id": "DATA-01",
+      "before": "pass",
+      "after": "unknown"
+    },
+    {
+      "id": "LOG-02",
+      "before": "pass",
+      "after": "fail"
+    },
+    {
+      "id": "NET-01",
+      "before": "pass",
+      "after": "fail"
+    }
+  ]
+}

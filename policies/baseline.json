@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "description": "Illustrative lab thresholds, not NIST mandated values",
+  "rules": [
+    {
+      "id": "NET-01",
+      "title": "Host firewall active",
+      "path": "network.firewall_enabled",
+      "severity": "high",
+      "op": "eq",
+      "expected": true,
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "remediation": "Enable the host firewall through approved policy.",
+      "reference": "NIST CSF PR.PS"
+    },
+    {
+      "id": "ID-01",
+      "title": "Password policy minimum length",
+      "path": "identity.password_min_length",
+      "severity": "medium",
+      "op": "gte",
+      "expected": 14,
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "remediation": "Review password length policy.",
+      "reference": "NIST CSF PR.AA"
+    },
+    {
+      "id": "ID-02",
+      "title": "Guest account disabled",
+      "path": "identity.guest_enabled",
+      "severity": "high",
+      "op": "eq",
+      "expected": false,
+      "platforms": [
+        "windows"
+      ],
+      "remediation": "Disable unnecessary guest accounts.",
+      "reference": "NIST CSF PR.AA"
+    },
+    {
+      "id": "ID-03",
+      "title": "Direct root SSH login disabled",
+      "path": "identity.ssh_root_login",
+      "severity": "high",
+      "op": "eq",
+      "expected": false,
+      "platforms": [
+        "linux"
+      ],
+      "remediation": "Restrict direct root authentication.",
+      "reference": "NIST CSF PR.AA"
+    },
+    {
+      "id": "LOG-01",
+      "title": "Audit collection active",
+      "path": "logging.audit_enabled",
+      "severity": "high",
+      "op": "eq",
+      "expected": true,
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "remediation": "Enable approved security auditing.",
+      "reference": "NIST CSF DE.CM"
+    },
+    {
+      "id": "LOG-02",
+      "title": "Minimum local retention days",
+      "path": "logging.retention_days",
+      "severity": "medium",
+      "op": "gte",
+      "expected": 30,
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "remediation": "Review retention based on risk and capacity.",
+      "reference": "NIST CSF PR.PS"
+    },
+    {
+      "id": "DATA-01",
+      "title": "Disk encryption reported",
+      "path": "storage.encryption_enabled",
+      "severity": "high",
+      "op": "eq",
+      "expected": true,
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "remediation": "Review approved encryption configuration.",
+      "reference": "NIST CSF PR.DS"
+    },
+    {
+      "id": "PATCH-01",
+      "title": "Maximum patch age days",
+      "path": "updates.days_since_patch",
+      "severity": "high",
+      "op": "lte",
+      "expected": 30,
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "remediation": "Review updates and patch exceptions.",
+      "reference": "NIST CSF PR.PS"
+    },
+    {
+      "id": "REC-01",
+      "title": "Backup restore tested",
+      "path": "recovery.restore_tested",
+      "severity": "medium",
+      "op": "eq",
+      "expected": true,
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "remediation": "Perform authorized restore validation.",
+      "reference": "NIST CSF RC.RP"
+    },
+    {
+      "id": "LOG-03",
+      "title": "Authentication event category recorded",
+      "path": "logging.event_categories",
+      "severity": "medium",
+      "op": "contains",
+      "expected": "authentication",
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "remediation": "Ensure authentication events are collected.",
+      "reference": "NIST CSF DE.CM"
+    }
+  ]
+}

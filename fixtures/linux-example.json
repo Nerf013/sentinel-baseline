@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "asset_id": "lab-linux-01",
+  "platform": "linux",
+  "facts": {
+    "network": {
+      "firewall_enabled": false
+    },
+    "identity": {
+      "password_min_length": 16,
+      "ssh_root_login": false
+    },
+    "logging": {
+      "audit_enabled": true,
+      "retention_days": 7,
+      "event_categories": [
+        "authentication",
+        "system"
+      ]
+    },
+    "storage": {
+      "encryption_enabled": true
+    },
+    "updates": {
+      "days_since_patch": 7
+    },
+    "recovery": {
+      "restore_tested": true
+    }
+  }
+}
